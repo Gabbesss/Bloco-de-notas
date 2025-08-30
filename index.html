@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloco de Notas</title>
+
+<!-- Google Fonts: Special Elite -->
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #1e1e1e;
+    color: #00ff00;
+    font-family: 'Special Elite', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  #notepad {
+    width: 80%;
+    height: 80%;
+    background-color: #000000;
+    border: 2px solid #00ff00;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    outline: none;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    caret-color: #ff0000;
+    box-shadow: 0 0 10px #00ff00;
+  }
+
+  /* Pisca o cursor como máquina de datilografia */
+  @keyframes blink {
+    0%, 50%, 100% { border-right-color: #ff0000; }
+    25%, 75% { border-right-color: transparent; }
+  }
+
+  #notepad:focus {
+    border-right: 2px solid #ff0000;
+    animation: blink 1s step-start infinite;
+  }
+</style>
+</head>
+<body>
+
+<div id="notepad" contenteditable="true" spellcheck="false"></div>
+
+<script>
+  const notepad = document.getElementById('notepad');
+
+  // Carrega o texto salvo ao abrir
+  notepad.innerText = localStorage.getItem('blocoNotas') || '';
+
+  // Salva o texto a cada mudança
+  notepad.addEventListener('input', () => {
+    localStorage.setItem('blocoNotas', notepad.innerText);
+  });
+
+  // Foco automático no bloco de notas
+  notepad.focus();
+</script>
+
+</body>
+</html>
